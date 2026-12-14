@@ -1,5 +1,5 @@
 /* Calico Media marketing site */
-/* Regular weight */
+
 @font-face {
   font-family: "Inter";
   src: url("fonts/Inter_18pt-Black.woff2") format("woff2");
@@ -7,7 +7,6 @@
   font-display: swap; /* shows fallback text while loading */
 }
 
-/* Bold weight — same family name */
 @font-face {
   font-family: "Inter";
   src: url("fonts/Inter_24pt-Bold.woff2") format("woff2");
