@@ -1,6 +1,7 @@
 const path = require("path");
 const express = require("express");
 const { sendToSupport } = require("./support");
+const { start } = require("repl");
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -17,12 +18,13 @@ app.post("/contact", (req, res) => {
   const name = (req.body.name || "").trim();
   const email = (req.body.email || "").trim();
   const message = (req.body.message || "").trim();
+  const startTime = Number((req.body.form_time || "").trim());
+  const endTime = Math.floor(Date.now() / 1000);
   const honeypot = (req.body.website || "").trim();
 
-  if (honeypot) {
-    console.log(
-      `honeypot activated. message: ${message}, website: ${honeypot}`,
-    );
+  const elapsedTime = endTime - startTime;
+
+  if (honeypot || elapsedTime < 3) {
     return res.json({ ok: true });
   }
 
