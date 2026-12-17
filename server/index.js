@@ -23,7 +23,12 @@ app.post("/contact", (req, res) => {
 
   const elapsedTime = endTime - startTime;
 
-  if (honeypot || startTime === 0 || elapsedTime < 3) {
+  if (
+    honeypot ||
+    startTime === 0 ||
+    elapsedTime < 3 ||
+    !Number.isFinite(startTime)
+  ) {
     return res.json({ ok: true });
   }
 
