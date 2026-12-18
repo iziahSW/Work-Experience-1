@@ -9,6 +9,11 @@
       content="Book a demo or ask us a question. We reply within one business day."
     />
     <link rel="stylesheet" href="css/styles.css" />
+    <script type="module">
+      const timestampSeconds = Math.floor(Date.now() / 1000);
+      const timestampInput = document.querySelector('input[name="form_time"]');
+      timestampInput.value = timestampSeconds;
+    </script>
   </head>
   <body>
     <header class="site-header">
@@ -56,6 +61,17 @@
 
             <label for="message">How can we help?</label>
             <textarea id="message" name="message" required></textarea>
+            <div class="form__alt" aria-hidden="true">
+              <label for="website">Website</label>
+              <input
+                type="text"
+                name="website"
+                id="website"
+                tabindex="-1"
+                autocomplete="off"
+              />
+              <input type="hidden" name="form_time" />
+            </div>
 
             <button class="btn" type="submit">Send message</button>
             <p class="form-status" id="form-status" role="status"></p>
